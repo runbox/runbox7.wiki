@@ -16,3 +16,24 @@ git fetch upstream-geir                                 #fetches geir repo updat
 git checkout -b hernan604/runbox7-feature-profiles      #create a branch to develop feature
 git rebase upstream-geir/runbox7-feature-profiles       #rebase my branch with "upstream-geir"/runbox7-feature-profiles branch
 
+INSTALL REQUIRED PACKAGES
+=========================
+npm ci
+
+
+CHECK FOR LINT PROBLEMS
+=======================
+
+npm run lint
+
+
+CHANGE THE COMMIT MESSAGE BECAUSE THEY ARE IN THE WRONG FORMAT
+==============================================================
+
+Suppose you made lots of commits with wrong messages and now travis complains that commit messages are in the wrong format.
+There are a couple of ways to solve this problem. One way to do this, use git log to list the latest commits and find the last good one. Then reset soft to that commit id. then commit everything again with the correct commit messages.
+
+git log
+git reset --soft $commit-id                          #this will "uncommit" but keep the changes until that commit
+git status .
+git commit -m 'Correct message format' ....
