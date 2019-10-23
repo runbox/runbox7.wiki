@@ -1,3 +1,5 @@
+Find some tips here on how to solve some common problems.
+
 FETCH AND REBASE FROM RUNBOX7 PROJECT
 =====================================
 
