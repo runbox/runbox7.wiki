@@ -37,3 +37,10 @@ git log
 git reset --soft $commit-id                          #this will "uncommit" but keep the changes until that commit
 git status .
 git commit -m 'Correct message format' ....
+
+CHANGE THE LAST COMMIT MESSAGE
+==============================
+
+If you want to change the last commit message, you can use ammend.
+
+git commit --amend                                 # git will ask the user to enter a new commit message
