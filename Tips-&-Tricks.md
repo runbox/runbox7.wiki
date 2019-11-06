@@ -1,46 +1,80 @@
-Find some tips here on how to solve some common problems.
+This file contains tips and tricks commonly used in the runbox7 development.
 
-FETCH AND REBASE FROM RUNBOX7 PROJECT
-=====================================
+##Common git issues
 
-git checkout master                                     #checks out the master branch from my repo
-git pull origin master                                  #pull from my repo to sync my master branch
-git fetch upstream                                      #fetches the "upstream" (runbox7 oficial repo)
-git rebase upstream/master                              #rebases my master with the "upstream"/master branch
+Some times in the day to day work, git gets in the way. For example after some commits when the code is pushed to github runbox7 account, Travis CI complains about a wrong format git commit message. How should this be fixed ?
 
+This document will try to provide some help for problems the runbox7 developers encounter.
+
+###Synchronize your fork with runbox7 master
+
+If you ever need to synchronize your fork with the oficial runbox7 master branch, do the following:
+
+```bash
+
+git clone https://github.com/runbox/runbox7.git   #clone the runbox7 project
+cd runbox7                               #move into runbox7direcrory
+git remote add upstream https://github.com/runbox/runbox7.git
+git checkout master                  #checks out the master branch from user repo
+git pull origin master                 #pull from repo to sync master branch
+git fetch upstream                     #fetches the "upstream" (runbox7 oficial repo)
+git rebase upstream/master      #rebases master with the upstream/master branch
+```
                                                                                                                                                                                                                                               
-FETCH & REBASE FROM SOMEONE ELSE PROJECT
-========================================
+###Clone someone else repo and merge into your repo
 
-git fetch upstream-geir                                 #fetches geir repo updates
-git checkout -b hernan604/runbox7-feature-profiles      #create a branch to develop feature
-git rebase upstream-geir/runbox7-feature-profiles       #rebase my branch with "upstream-geir"/runbox7-feature-profiles branch
+This happens when someone forks a branch from your project, makes some commits and you want to merge those into your branch.
 
-INSTALL REQUIRED PACKAGES
-=========================
+```bash
+
+cd runbox7
+git remote add upstream-target_user https://github.com/target_user/runbox7.git #add upstream for target_user
+git fetch upstream-target_user                                    #fetches target_user repo updates
+git checkout -b target_user_branch                             #create a localbranch
+git rebase upstream-geir/target_user_branch             #rebase my branch with "upstream-target_user"/runbox7-feature-profiles branch
+```
+
+###start the development server
+
+```bash
+cd runbox7
+RUNBOX7_ANGULAR_BACKEND_HOST='https://localhost/' ./node_modules/.bin/ng serve --poll=2000 --live-reload --progress --watch --aot --proxy-config backend-proxy-remote.conf.js runbox7
+```
+
+###npm server does not start
+
+Sometimes, the development server does not start. Try the followin command and start the server again
+
+```bash
 npm ci
+```
 
+###Before commit
 
-CHECK FOR LINT PROBLEMS
-=======================
+Its important to verify that linting is correct before the git push. Otherwise Travis CI will complain. Run the following command to check lint and make sure travis will pass the reuslts.
 
+```bash
 npm run lint
+```
 
-
-CHANGE THE COMMIT MESSAGE BECAUSE THEY ARE IN THE WRONG FORMAT
-==============================================================
+###Travis CI complains the commit messages are in the wrong format
 
 Suppose you made lots of commits with wrong messages and now travis complains that commit messages are in the wrong format.
 There are a couple of ways to solve this problem. One way to do this, use git log to list the latest commits and find the last good one. Then reset soft to that commit id. then commit everything again with the correct commit messages.
 
+```bash
 git log
-git reset --soft $commit-id                          #this will "uncommit" but keep the changes until that commit
+git reset --soft $commit-id                          #this will "uncommit" but keep the changes until that commit. It will allow you to commit the changes again. Use the correct format this time
 git status .
-git commit -m 'Correct message format' ....
+git commit -m 'feat(Something): Correct message format' ....
+```
 
-CHANGE THE LAST COMMIT MESSAGE
-==============================
+Of course there are other solutions for this.
 
-If you want to change the last commit message, you can use ammend.
+###Modify the last commit message
 
+If you want to change the last commit message, and you have not pushed yet, you can use ammend.
+
+```bash
 git commit --amend                                 # git will ask the user to enter a new commit message
+```
