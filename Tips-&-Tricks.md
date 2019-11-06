@@ -1,6 +1,6 @@
 This file contains tips and tricks commonly used in the runbox7 development.
 
-##Common git issues
+## Common git issues
 
 Some times in the day to day work, git gets in the way. For example after some commits when the code is pushed to github runbox7 account, Travis CI complains about a wrong format git commit message. How should this be fixed ?
 
