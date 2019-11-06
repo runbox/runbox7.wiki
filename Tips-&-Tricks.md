@@ -13,12 +13,13 @@ If you ever need to synchronize your fork with the oficial runbox7 master branch
 ```bash
 
 git clone https://github.com/runbox/runbox7.git   #clone the runbox7 project
-cd runbox7                               #move into runbox7direcrory
+cd runbox7                      #move into runbox7direcrory
 git remote add upstream https://github.com/runbox/runbox7.git
-git checkout master                  #checks out the master branch from user repo
-git pull origin master                 #pull from repo to sync master branch
-git fetch upstream                     #fetches the "upstream" (runbox7 oficial repo)
+git checkout master             #checks out the master branch from user repo
+git pull origin master          #pull from repo to sync master branch
+git fetch upstream              #fetches the "upstream" (runbox7 oficial repo)
 git rebase upstream/master      #rebases master with the upstream/master branch
+
 ```
                                                                                                                                                                                                                                               
 ### Clone someone else repo and merge into your repo
@@ -29,9 +30,10 @@ This happens when someone forks a branch from your project, makes some commits a
 
 cd runbox7
 git remote add upstream-target_user https://github.com/target_user/runbox7.git #add upstream for target_user
-git fetch upstream-target_user                                    #fetches target_user repo updates
-git checkout -b target_user_branch                             #create a localbranch
-git rebase upstream-geir/target_user_branch             #rebase my branch with "upstream-target_user"/runbox7-feature-profiles branch
+git fetch upstream-target_user               #fetches target_user repo updates
+git checkout -b target_user_branch           #create a localbranch
+git rebase upstream-geir/target_user_branch  #rebase my branch with "upstream-target_user"/runbox7-feature-profiles branch
+
 ```
 
 ### start the development server
