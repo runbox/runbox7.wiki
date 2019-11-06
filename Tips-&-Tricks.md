@@ -6,7 +6,7 @@ Some times in the day to day work, git gets in the way. For example after some c
 
 This document will try to provide some help for problems the runbox7 developers encounter.
 
-###Synchronize your fork with runbox7 master
+### Synchronize your fork with runbox7 master
 
 If you ever need to synchronize your fork with the oficial runbox7 master branch, do the following:
 
@@ -21,7 +21,7 @@ git fetch upstream                     #fetches the "upstream" (runbox7 oficial 
 git rebase upstream/master      #rebases master with the upstream/master branch
 ```
                                                                                                                                                                                                                                               
-###Clone someone else repo and merge into your repo
+### Clone someone else repo and merge into your repo
 
 This happens when someone forks a branch from your project, makes some commits and you want to merge those into your branch.
 
@@ -34,14 +34,14 @@ git checkout -b target_user_branch                             #create a localbr
 git rebase upstream-geir/target_user_branch             #rebase my branch with "upstream-target_user"/runbox7-feature-profiles branch
 ```
 
-###start the development server
+### start the development server
 
 ```bash
 cd runbox7
 RUNBOX7_ANGULAR_BACKEND_HOST='https://localhost/' ./node_modules/.bin/ng serve --poll=2000 --live-reload --progress --watch --aot --proxy-config backend-proxy-remote.conf.js runbox7
 ```
 
-###npm server does not start
+### npm server does not start
 
 Sometimes, the development server does not start. Try the followin command and start the server again
 
@@ -49,7 +49,7 @@ Sometimes, the development server does not start. Try the followin command and s
 npm ci
 ```
 
-###Before commit
+### Before commit
 
 Its important to verify that linting is correct before the git push. Otherwise Travis CI will complain. Run the following command to check lint and make sure travis will pass the reuslts.
 
@@ -57,7 +57,7 @@ Its important to verify that linting is correct before the git push. Otherwise T
 npm run lint
 ```
 
-###Travis CI complains the commit messages are in the wrong format
+### Travis CI complains the commit messages are in the wrong format
 
 Suppose you made lots of commits with wrong messages and now travis complains that commit messages are in the wrong format.
 There are a couple of ways to solve this problem. One way to do this, use git log to list the latest commits and find the last good one. Then reset soft to that commit id. then commit everything again with the correct commit messages.
@@ -71,7 +71,7 @@ git commit -m 'feat(Something): Correct message format' ....
 
 Of course there are other solutions for this.
 
-###Modify the last commit message
+### Modify the last commit message
 
 If you want to change the last commit message, and you have not pushed yet, you can use ammend.
 
