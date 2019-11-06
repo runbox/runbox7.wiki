@@ -66,9 +66,13 @@ There are a couple of ways to solve this problem. One way to do this, use git lo
 
 ```bash
 git log
-git reset --soft $commit-id                          #this will "uncommit" but keep the changes until that commit. It will allow you to commit the changes again. Use the correct format this time
+git reset --soft $commit-id   #this will "uncommit" but keep the changes until that commit. 
+                              #It will allow you to commit the changes again. 
+                              #Use the correct format this time
 git status .
 git commit -m 'feat(Something): Correct message format' ....
+git push origin $branch_name$
+git push --force origin $branch_name$ #force may be needed to overwrite the changes commited
 ```
 
 Of course there are other solutions for this.
