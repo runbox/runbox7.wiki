@@ -68,6 +68,12 @@ To make sure travis will not throw some error in your code, run the ci-tests loc
 npm run ci-tests
 ```
 
+Another part of ci-tests is the headless browser tests which can also be run manually via the command:
+
+```bash
+CHROME_BIN=chromium-browser npm run test -- --watch=false --progress=false --browsers=ChromeHeadlessCI
+```
+
 ### Travis CI complains the commit messages are in the wrong format
 
 Suppose you made lots of commits with wrong messages and now travis complains that commit messages are in the wrong format.
