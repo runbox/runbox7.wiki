@@ -82,13 +82,13 @@ Of course there are other solutions for this. Another solution is to use rebase 
 1. Use git log to count how many commits until the wrong commit message
 
 ```
-    - git log
+    git log
 ```
 
 2. rebase to that head:
 
 ```
-    - it rebase -i HEAD~n     -- where n is from step#1
+    git rebase -i HEAD~n     -- where n is from step#1
 ```
 
 3. it will open the commit messages ie.
