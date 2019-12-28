@@ -75,7 +75,37 @@ git push origin $branch_name$
 git push --force origin $branch_name$ #force may be needed to overwrite the changes commited
 ```
 
-Of course there are other solutions for this.
+Of course there are other solutions for this. Another solution is to use rebase with "reword" as the example below:
+
+### How to change old git commit and modify only the git commit message
+
+1. Use git log to count how many commits until the wrong commit message
+
+```
+    - git log
+```
+
+2. rebase to that head:
+
+```
+    - it rebase -i HEAD~n     -- where n is from step#1
+```
+
+3. it will open the commit messages ie.
+
+```
+    pick ababe2 One commit message here
+    pick beefba Another commit message       <- want to change this one
+```
+
+4. it needs "pick" to be change to "reword"
+
+```
+    pick ababe2 One commit message here
+    reword beefba Another commit message       <- changed from "pick" to "reword"
+```
+
+5. it will ask to edit the commit message. change, save and done.
 
 ### Modify the last commit message
 
