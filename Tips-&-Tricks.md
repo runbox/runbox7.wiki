@@ -45,7 +45,7 @@ RUNBOX7_ANGULAR_BACKEND_HOST='https://localhost/' ./node_modules/.bin/ng serve -
 
 ### npm server does not start
 
-Sometimes, the development server does not start. Try the followin command and start the server again
+Sometimes, the development server does not start. Try the following command and start the server again
 
 ```bash
 npm ci
