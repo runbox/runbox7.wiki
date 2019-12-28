@@ -58,6 +58,15 @@ Its important to verify that linting is correct before the git push. Otherwise T
 ```bash
 npm run lint
 ```
+Lint one part of the ci-tests.
+
+### Before push
+
+To make sure travis will not throw some error in your code, run the ci-tests locally before a git push
+
+```bash
+npm run ci-tests
+```
 
 ### Travis CI complains the commit messages are in the wrong format
 
